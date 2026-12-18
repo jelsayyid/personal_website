@@ -1,76 +1,26 @@
 import type { Metadata } from "next";
-import { Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-source-sans",
-});
-
+const siteTitle = "Joseph Elsayyid, Robotics and Embedded Systems";
+const description = "Engineering portfolio of Joseph Elsayyid, founding engineer at Dexterous Labs and Yale Technology Management candidate. Robotics, embedded sensing and AI hardware.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://josephelsayyid.com"),
-  title: "Joseph Elsayyid",
-  description:
-    "Technology builder working across physical intelligence, AI hardware, and the institutions underneath them. Yale EECS and Yale SOM Technology Management.",
-  alternates: {
-    canonical: "/",
-  },
-  keywords: [
-    "Joseph Elsayyid",
-    "Yale",
-    "EECS",
-    "Electrical Engineering",
-    "Computer Science",
-    "Yale School of Management",
-    "AI Hardware",
-    "Semiconductors",
-    "Compute-in-Memory",
-    "Embedded Systems",
-    "Technology Strategy",
-  ],
-  authors: [{ name: "Joseph Elsayyid" }],
-  openGraph: {
-    title: "Joseph Elsayyid",
-    description:
-      "Technology builder working across physical intelligence, AI hardware, and the institutions underneath them.",
-    url: "https://josephelsayyid.com",
-    siteName: "Joseph Elsayyid",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/joseph-elsayyid-hero.png",
-        alt: "Joseph Elsayyid",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Joseph Elsayyid",
-    description:
-      "Technology builder working across physical intelligence, AI hardware, and the institutions underneath them.",
-    images: ["/joseph-elsayyid-hero.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  title: siteTitle, description, alternates: { canonical: "/" },
+  openGraph: { title: siteTitle, description, url: "/", images: ["/joseph-elsayyid-hero.png"] },
+  twitter: { card: "summary_large_image", title: siteTitle, description, images: ["/joseph-elsayyid-hero.png"] }
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en" className={sourceSans.variable}>
-      <body>
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <Navigation />
-        <main id="main-content" tabIndex={-1}>{children}</main>
-      </body>
-    </html>
-  );
+export default function RootLayout({children}: {children: React.ReactNode}) {
+  return <html lang="en"><body>
+    <a className="skip" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main">{children}</main>
+    <footer id="contact"><div className="wrap">
+
+      <h2>Let’s talk.</h2>
+      <a className="email" href="mailto:elsayyidjoseph@gmail.com">elsayyidjoseph@gmail.com</a>
+      <div className="foot"><span>Joseph Elsayyid</span><a href="https://github.com/jelsayyid">GitHub</a><a href="https://www.linkedin.com/in/joseph-elsayyid">LinkedIn</a><a href="/resume.pdf">Résumé</a><a href="#top">Back to top</a></div>
+    </div></footer>
+  </body></html>;
 }

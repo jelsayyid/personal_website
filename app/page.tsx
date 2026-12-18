@@ -1,104 +1,121 @@
 import Image from "next/image";
-import { BUILDS, ENGINEERING, GLOBAL, WRITING, type Entry } from "./content";
+import Link from "next/link";
+import { WRITING } from "./content";
 
-function ExternalLink({ href, title, children }: { href: string; title?: string; children: React.ReactNode }) {
-  return <a className="text-link" href={href} title={title} target="_blank" rel="noreferrer">{children}</a>;
+function SectionTitle({children}:{children:React.ReactNode}){
+  return <h2 className="sectionTitle">{children}</h2>;
 }
-function Tags({ items }: { items: string[] }) {
-  return <ul className="tags" aria-label="Technologies and disciplines">{items.map(item => <li key={item}>{item}</li>)}</ul>;
+function Press({start,end}:{start:number,end:number}){
+  return WRITING.slice(start,end).map(item=><a key={item.href} className="press" href={item.href}><span>{item.originalTitle}</span><small>{item.meta.startsWith("By")?"Reporting by Joseph Elsayyid":"Featured in Yale Daily News"}</small></a>);
 }
-function EntryContent({ item }: { item: Entry }) {
-  return <><header><h3>{item.title}</h3><p className="role">{item.role}</p>{item.meta && <p className="entry-meta">{item.meta}</p>}</header><div className="entry-body">{item.paragraphs.map(p => <p key={p}>{p}</p>)}{item.tags && <Tags items={item.tags} />}{item.link && <ExternalLink href={item.link}>{item.linkLabel ?? "View repository"}</ExternalLink>}</div></>;
-}
-function Heading({ id, children }: { id: string; children: React.ReactNode }) {
-  return <div className="section-heading"><h2 id={id}>{children}</h2></div>;
-}
-function SectionBackdrop({ src, variant }: { src: string; variant: "work" | "leadership" | "global" | "about" }) {
-  return <div className={`section-backdrop section-backdrop-${variant}`} aria-hidden="true">
-    <Image src={src} alt="" fill sizes="(max-width: 760px) 100vw, 56vw" />
-  </div>;
-}
-export default function Home() {
+export default function Home(){
   return <>
-    <section className="hero page-shell" id="top" aria-labelledby="hero-title">
-      <div className="hero-copy">
+    <div className="wrap hero">
+      <div>
 
-        <h1 id="hero-title">Building toward physical intelligence.</h1>
-        <p className="hero-subhead">Yale EECS graduate and Technology Management candidate building intelligent hardware and technology ventures.</p>
-        <p className="hero-languages">Certified proficiency in Mandarin Chinese, Arabic, and Spanish; conversational French.</p>
-        <div className="hero-actions" aria-label="Primary links">
-          <a className="button button-primary" href="#engineering">Engineering work </a>
-          <a className="button" href="#leadership">Leadership &amp; global </a>
-          <a className="button" href="/resume.pdf" target="_blank" rel="noreferrer">Resume </a>
-          <a className="button" href="https://github.com/jelsayyid" target="_blank" rel="noreferrer">GitHub </a>
-        </div>
-        <a className="hero-email" href="mailto:elsayyidjoseph@gmail.com">elsayyidjoseph@gmail.com</a>
+        <h1>Joseph Elsayyid</h1>
+        <p className="lead">I build sensing systems for robots.</p>
+        <p>As a founding engineer at Dexterous Labs, I’m working on how robots feel what they’re holding. At Yale, my team built a mobile robot that uses radar to find its way around obstacles.</p>
+        <p>I have a B.S. in Electrical Engineering and Computer Science from Yale. I’m completing my master’s in Technology Management at Yale School of Management.</p>
+        <div className="actions"><a href="#engineering" className="button">Explore my work</a></div>
       </div>
-      <div className="hero-portrait"><Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing among Yale’s stone columns" fill preload sizes="(max-width: 760px) 100vw, 68vw" /></div>
+      <Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing beside stone columns at Yale." width={1421} height={947} preload />
+    </div>
+    <section className="wrap section" id="engineering">
+      <span id="work" /><SectionTitle>Engineering work</SectionTitle>
+      <article className="feature">
+        <Link className="featureImage" href="/projects/radar-navigation" aria-label="Open Radar-Guided Navigation"><Image src="/radar.webp" width={1600} height={1438} alt="A red radar board and a green capture board mounted on the TurtleBot3." /></Link>
+        <div>
+        <h3>Radar-Guided Navigation</h3>
+        <p>At Yale, we built a mobile robot that uses a single 77 GHz radar to perceive obstacles. A neural network running onboard estimates depth, and the robot uses those estimates to navigate and map indoor spaces.</p>
+        <p>We tested obstacle avoidance on the robot and evaluated our mapping algorithms on 1,341 scans from two indoor routes.</p>
+        <Link className="textlink" href="/projects/radar-navigation">Watch the demo and explore the results</Link></div>
+      </article>
+      <article className="split" id="dexterous">
+        <div><h3>Dexterous Labs</h3></div>
+        <figure>
+          <Image src="/dexterous-labs.webp" width={420} height={420} alt="Close-up of the circular metal mounting plate on a Dexterous Labs sensor." />
+          <figcaption>Photo via Yale Ventures</figcaption>
+        </figure>
+        <div>
+        <p>In 2026, I launched Dexterous Labs with a Yale robotics professor. We’re developing commercial sensors that could let a robot adjust its grip as an object shifts, slips or meets resistance.</p>
+        <p>A robot can recognize a strawberry without knowing how firmly to hold it. I believe the next generation of robots will need a sense of touch as fundamental to their intelligence as vision is today.</p></div>
+      </article>
+      <Link href="/projects/ai-hardware" className="indexRow"><h3>AI hardware</h3><p>Benchmarking a 28 nm accelerator in Hong Kong and testing transformer models on Raspberry Pi and FPGA hardware at Yale.</p></Link>
+      <Link href="/projects/edgepulse" className="indexRow"><h3>EdgePulse</h3><p>Recording pulse and motion together to investigate what happens to an optical signal when a wrist moves.</p></Link>
+      <details><summary>More engineering projects</summary>
+        <div className="extra"><div><h4>Kuan Lab at Yale School of Medicine</h4><p>I built Python tools for large 3D electron microscopy datasets. I used chunked HDF5 and Zarr storage to work with the data in sections, then built graphs of tissue fragments so researchers could distinguish accepted, rejected and uncertain connections.</p><a className="textlink" href="https://github.com/jelsayyid/postseg-connectomics">View code</a></div>
+        <div><h4>Automated composting with IEEE Yale</h4><p>I built a controller for a composting prototype designed with Yale’s 14 dining halls in mind. It used temperature, humidity and carbon dioxide measurements to control actuators and monitor the effect of each adjustment.</p></div></div>
+      </details>
     </section>
-    <section className="page-shell section-block" id="engineering" aria-labelledby="now-title">
-      <span className="anchor-alias" id="work" />
-      <Heading id="now-title">What I’m building now</Heading>
-      <article className="current-project dexterous-labs">
-        <header><h3>Dexterous Labs, LLC</h3><p className="role">Electrical &amp; Embedded Systems Engineer — Robotics Productization</p><p className="entry-meta">2026–Present</p></header>
-        <div className="entry-body">
-          <p className="project-lead">I develop the electronics and embedded systems for advanced robotics hardware, spanning PCB design, hardware–software integration, and system validation to bring research prototypes toward manufacturing.</p>
-          <Tags items={["Robotics", "Embedded systems", "System integration", "Validation"]} />
+    <section className="wrap section" id="rewind">
+      <SectionTitle>Rewind</SectionTitle>
+      <div className="split"><div><h3>A language tutor that learns from your conversations.</h3></div>
+      <div><p>When I can’t find a word in Mandarin, I usually find a way around it. The conversation moves on. By the time I sit down to study, I’ve forgotten which word I needed.</p>
+      <p>I’m building Rewind so I can press a button in my pocket and keep talking. Later, I want to hear the exact moment I hesitated and practice a better way to say what I meant.</p>
+      <p>The prototype pairs a battery-powered ESP32-S3 recorder with software that processes speech locally. Over weeks of conversations, I want Rewind to notice the words and grammar I keep reaching for. The more I use the language outside the classroom, the better my tutor should know what to teach me.</p>
+      <p>Rewind was selected for the Tsai CITY Launch Pad Fall 2026 cohort.</p></div></div>
+    </section>
+    <div className="tint"><section className="wrap section" id="leadership">
+      <SectionTitle>Leadership &amp; teaching</SectionTitle>
+      <article className="split"><div><h3>Yale College Council Technology Division</h3></div>
+      <div><p>I founded YCC Tech and led an 11-person team to fund and build technology for more than 7,000 Yale undergraduates. I served as an elected YCC senator and chaired the division from 2025 to 2026. The Yale College Council has allocated $15,000 to YCC Tech to date.</p>
+      <p>Through Dreamboard, we funded independent hardware projects and coached students building systems that could sense conditions on campus. Teams used Raspberry Pi computers to track room occupancy and built monitors to measure air quality.</p>
+      <p>I launched the Bounty Board so students building campus apps could share infrastructure. We commissioned a starter kit for Yale’s Central Authentication Service and APIs for rooms, dining, events and campus maps. I set standards for each project, including written specifications, acceptance tests, public code and a working demo.</p>
+      <p>We also partnered with Anthropic on a hands-on AI workshop, hosted alumni in technology and launched a $1,000 Innovation Prize pool.</p>
+      <a href="https://ycctech.org" className="textlink">Visit YCC Tech</a></div></article>
+      <article className="teaching"><div className="photos">
+        <figure><Image src="/cubesat.webp" alt="A student-built circuit inside an open CubeSat-style housing with a Yale panel." width={1200} height={1600}/><figcaption>A team’s prototype on the workbench.</figcaption></figure>
+        <figure><Image src="/presentation.webp" alt="A projected slide showing a second team’s sensor prototype and its recommendations for study locations." width={1200} height={1600}/><figcaption>Another team presents its design.</figcaption></figure>
+      </div><div><h3>Yale Young Global Scholars</h3>
+      <p>My students built and demonstrated 15 CubeSat-style environmental sensing prototypes in a course I designed and led at Yale Young Global Scholars. The summer 2026 program brought together students from 159 countries.</p>
+      <p>I built working demonstrations for the classroom and coached teams as they defined their missions, chose sensors, assembled circuits and tested their embedded software. One prototype used UV light, noise and temperature readings to recommend study locations.</p>
+      <p>I also taught three original seminars on embedded computing, health data, cybersecurity and semiconductor supply chains.</p></div></article>
+      <article className="split">
+        <h3>Yale College Student Advisory Committee</h3>
+        <div>
+          <p>In the 2025-2026 academic year, I was one of five students selected to advise the dean on undergraduate science and quantitative reasoning education, including how Yale College allocates resources across these fields.</p>
+          <a href="https://science.yalecollege.yale.edu/academics-and-tutoring/student-advisory-committee" className="textlink">View the committee at Yale</a>
         </div>
       </article>
-      <article className="current-project rewind">
-        <header><h3>Rewind</h3><p className="role">Founder / Builder</p><p className="entry-meta">2026–Present</p></header>
-        <div className="entry-body">
-          <p>Building a privacy-first language learning system that turns real target-language interactions into personalized practice. The system identifies recurring vocabulary and grammar gaps and links them back to evidence from the original interaction.</p>
-          <p>I am prototyping a compact recorder around the XIAO ESP32-S3 Sense, microSD storage, battery power, and physical controls, alongside a local software pipeline for transcription, review, and evidence-linked practice.</p>
-          <p>Rewind was selected for the Tsai CITY Launch Pad Fall 2026 cohort.</p>
-          <Tags items={["ESP32-S3", "Embedded systems", "Local AI", "Product", "Language learning", "Privacy"]} />
+      <article className="split"><div><h3>Yale School of Management</h3></div><p>In fall 2026, I served as a teaching assistant for Financial Computing, Health Care Strategy and Macroeconomic Implications of Globalization.</p></article>
+    </section></div>
+    <section className="wrap section" id="about">
+      <SectionTitle>About me</SectionTitle>
+      <div className="split" id="global">
+        <h3>Languages &amp; places</h3>
+        <div>
+          <p>I speak Mandarin Chinese and Arabic at ACTFL Advanced levels, professional-level Spanish, and conversational French.</p>
+          <p>Before Yale, I took part in three U.S. State Department exchange programs. Years later, while working in computing labs in Belgium and Hong Kong, I became especially interested in how export controls and dependence on foreign chip suppliers shape what engineers can build.</p>
         </div>
-      </article>
-    </section>
-    <section className="page-shell section-block section-visual" aria-labelledby="engineering-title">
-      <SectionBackdrop src="/joseph-elsayyid-yale-staircase.webp" variant="work" />
-      <Heading id="engineering-title">Selected engineering work</Heading>
-      <div className="engineering-list">{ENGINEERING.map(item => <article className="engineering-entry" key={item.title}><EntryContent item={item} /></article>)}</div>
-    </section>
-    <section className="page-shell section-block" id="projects" aria-labelledby="builds-title">
-      <Heading id="builds-title">Selected builds</Heading>
-      <div className="build-grid">{BUILDS.map((item, index) => <article className={`build-card${index === 0 ? " build-featured" : ""}`} key={item.title}><EntryContent item={item} /></article>)}</div>
-    </section>
-    <section className="leadership-band" id="leadership" aria-labelledby="leadership-title"><div className="page-shell section-block section-visual">
-      <SectionBackdrop src="/joseph-elsayyid-yale-som-welcome.webp" variant="leadership" />
-      <Heading id="leadership-title">Technology leadership</Heading>
-      <article className="leadership-feature">
-        <header><h3>YCC Technology Division</h3><p className="role">Founder &amp; Chair</p><p className="entry-meta">2025–2026</p><ExternalLink href="https://ycctech.org">ycctech.org</ExternalLink></header>
-        <div className="entry-body">
-          <p>Founded Yale College Council’s technology division and led an 11-member builder team creating infrastructure, funding, and programs that help students turn ideas into working technology.</p>
-          <p>Created a $200–$500 Bounty Board for short software builds; commissioned a Yale CAS starter kit and APIs for campus rooms, dining, events, and geospatial data; and required written specifications, acceptance criteria, public repositories, demonstrations, and payment on delivery.</p>
-          <p>Also launched hardware microgrants, a $1,000 Innovation Prize, alumni technology talks, agentic-AI workshops, and hackathons.</p>
-
-        </div>
-      </article>
-      <div className="leadership-secondary">
-        <article><h3>Yale Young Global Scholars</h3><p className="role">Course Instructor</p><p className="entry-meta">Summer 2026</p><p>Designed and taught three original technology seminars for students from 159 countries, spanning embedded and edge systems, health-data technology, cybersecurity, semiconductor supply chains, and technological dependence.</p><p>Built working technical prototypes for the classroom and used engineering systems as a way to connect technical decisions to larger questions about security, dependence, and society.</p><p>Led a CubeSat-style engineering program from problem selection and sensor choice through prototyping, testing, and final presentations.</p></article>
-        <article><h3>Student Advisory — Yale College</h3><p>Competitively selected to advise Yale College leadership on Science and Quantitative Reasoning resource allocation.</p><ExternalLink href="https://science.yalecollege.yale.edu/academics-and-tutoring/student-advisory-committee">Student Advisory Committee</ExternalLink></article>
       </div>
-    </div></section>
-    <section className="page-shell section-block section-visual" id="global" aria-labelledby="global-title">
-      <SectionBackdrop src="/joseph-elsayyid-global-forum.webp" variant="global" />
-      <Heading id="global-title">Global technology &amp; public affairs</Heading>
-      <p className="section-intro">My technical work has developed alongside a long-standing interest in how technology moves across borders, including semiconductor supply chains, technological dependence, language, export controls, international competition, and the institutions that shape technical progress.</p>
-      <div className="global-grid">{GLOBAL.map(item => <article key={item.title}><h3>{item.title}</h3><p className="entry-meta">{item.meta}</p><p>{item.detail}</p></article>)}</div>
-      <div className="languages"><h3>Languages</h3><ul><li>Mandarin Chinese <span>Certified advanced proficiency</span></li><li>Arabic <span>Certified advanced proficiency</span></li><li>Spanish <span>Certified proficiency</span></li><li>French <span>Conversational</span></li></ul></div>
+      <div className="exchanges">
+        <article>
+          <h3>Argentina &amp; Chile</h3>
+          <p>I was one of 48 students selected nationally for the U.S. State Department’s Youth Ambassadors program for Argentina and Chile. I led community projects during the 2020-2021 exchange and later returned as an alumni ambassador.</p>
+        </article>
+        <article>
+          <h3>Germany</h3>
+          <p>Through the Congress-Bundestag Youth Exchange (CBYX), I studied German and explored European technology policy and diplomacy. I later served on the U.S. Consulate Hamburg Youth Council, advising the U.S. consul general.</p>
+        </article>
+        <article>
+          <h3>Taiwan</h3>
+          <p>I was one of 13 U.S. scholars selected for a year of funded Mandarin study in Taiwan through the State Department’s NSLI-Y program. At Wenzao Ursuline University of Languages, I conducted research in Mandarin on how young people in Taiwan describe their cultural and political identity.</p>
+        </article>
+      </div>
+      <div className="split">
+        <h3>Jordan &amp; regional policy</h3>
+        <div>
+          <p>In summer 2023, I worked with an Arabic-speaking team at FutureTEC in Amman. As a cyber defense intern, I investigated alerts by comparing network and application logs and recommended responses to incidents affecting clients across the Middle East.</p>
+          <p>I was also a Peace &amp; Dialogue Leadership Initiative (PDLI) fellow with Yale and West Point. Our group of about 30 fellows studied U.S. policy in the Middle East, regional security and peacebuilding in 2024 and 2025.</p>
+        </div>
+      </div>
+      <div className="split"><h3>Education &amp; honors</h3><div><h4>Yale School of Management</h4><p>Master of Management Studies in Technology Management, expected May 2027</p><h4>Yale University</h4><p>B.S. in Electrical Engineering and Computer Science, May 2026</p>
+      <p>Yale STARS Science Fellowship, Alan S. Tetelman 1958 Fellowship, U.S. Congressional Commendation and ISA Award for Advanced Arabic Study.</p></div></div>
     </section>
-    <section className="page-shell section-block" id="writing" aria-labelledby="writing-title">
-      <span className="anchor-alias" id="articles" />
-      <Heading id="writing-title">Selected writing &amp; coverage</Heading>
-      <div className="writing-list">{WRITING.slice(0, 4).map((article) => <article className="writing-entry" key={article.href}><div><h3><ExternalLink href={article.href} title={article.originalTitle}>{article.title}</ExternalLink></h3><p className="entry-meta">{article.meta}</p></div></article>)}</div>
-      <details className="more-writing"><summary>More writing and coverage</summary><div>{WRITING.slice(4).map(article => <article key={article.href}><h3><ExternalLink href={article.href} title={article.originalTitle}>{article.title}</ExternalLink></h3><p className="entry-meta">{article.meta}</p></article>)}</div></details>
+    <section className="wrap section" id="writing"><SectionTitle>Writing &amp; coverage</SectionTitle>
+      <Press start={1} end={2}/><Press start={0} end={1}/><Press start={2} end={4}/>
+      <details><summary>More coverage</summary><Press start={4} end={8}/></details>
     </section>
-    <section className="page-shell section-block section-visual" id="education" aria-labelledby="education-title">
-      <SectionBackdrop src="/joseph-elsayyid-kitchen.webp" variant="about" />
-      <div className="credentials"><section aria-labelledby="education-title"><h3 id="education-title">Education</h3><article><h4>Yale School of Management</h4><p>M.M.S., Technology Management <span>2026–2027</span></p></article><article><h4>Yale University</h4><p>B.S., Electrical Engineering &amp; Computer Science <span>2026</span></p></article><article><h4>Wenzao Ursuline University of Languages</h4><p>Chinese Studies <span>2021–2022</span></p></article></section><section aria-labelledby="honors-title"><h3 id="honors-title">Honors</h3><ul className="honors-list"><li>Yale STARS Science Fellowship</li><li>Alan S. Tetelman 1958 Fellowship</li><li>U.S. Department of State Fellow — NSLI-Y, CBYX, Youth Ambassadors</li><li>U.S. Congressional Commendation</li><li>ISA Award for Advanced Arabic Study</li></ul></section></div>
-    </section>
-    <section className="page-shell section-block contact-section" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><p>Want to chat about intelligent systems, tech institutions, or something exciting you’re building? I’d be glad to hear from you.</p><a className="contact-email" href="mailto:elsayyidjoseph@gmail.com">elsayyidjoseph@gmail.com</a><div className="plain-links"><ExternalLink href="https://github.com/jelsayyid">GitHub</ExternalLink><ExternalLink href="https://www.linkedin.com/in/joseph-elsayyid">LinkedIn</ExternalLink><ExternalLink href="/resume.pdf">Resume</ExternalLink></div></section>
   </>;
 }
