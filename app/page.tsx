@@ -15,7 +15,7 @@ export default function Home(){
 
         <h1>Joseph Elsayyid</h1>
         <p className="lead">I build sensing systems for robots.</p>
-        <p>As a founding engineer at Dexterous Labs, I’m working on how robots feel what they’re holding. At Yale, my team built a mobile robot that uses radar to find its way around obstacles.</p>
+        <p>I’m a founding engineer at Dexterous Labs, where I’m developing sensing technology to give robots a sense of touch.</p>
         <p>I have a B.S. in Electrical Engineering and Computer Science from Yale. I’m completing my master’s in Technology Management at Yale School of Management.</p>
       </div>
       <Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing beside stone columns at Yale." width={1421} height={947} preload />
