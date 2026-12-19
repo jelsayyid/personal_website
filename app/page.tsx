@@ -13,10 +13,11 @@ export default function Home(){
     <div className="wrap hero">
       <div>
 
-        <h1>Joseph Elsayyid</h1>
-        <p className="lead">I build sensing systems for robots.</p>
-        <p>I’m a founding engineer at Dexterous Labs, where I’m developing sensing technology to give robots a sense of touch.</p>
-        <p>I have a B.S. in Electrical Engineering and Computer Science from Yale. I’m completing my master’s in Technology Management at Yale School of Management.</p>
+        <h1>Hey, I’m Joseph!</h1>
+        <p className="lead">I’m an engineer interested in how machines make sense of the physical world.</p>
+        <p>These days, I’m a founding engineer at Dexterous Labs, where we’re working on giving robots a sense of touch.</p>
+        <p>I studied electrical engineering and computer science at Yale, and I’ve stuck around for another year to pursue a master’s in Technology Management at the Yale School of Management.</p>
+        <p>I’m glad you’re here. Below are a few things I’ve been working on.</p>
       </div>
       <Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing beside stone columns at Yale." width={1421} height={947} preload />
     </div>
