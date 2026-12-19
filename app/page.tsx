@@ -17,7 +17,6 @@ export default function Home(){
         <p className="lead">I build sensing systems for robots.</p>
         <p>As a founding engineer at Dexterous Labs, I’m working on how robots feel what they’re holding. At Yale, my team built a mobile robot that uses radar to find its way around obstacles.</p>
         <p>I have a B.S. in Electrical Engineering and Computer Science from Yale. I’m completing my master’s in Technology Management at Yale School of Management.</p>
-        <div className="actions"><a href="#engineering" className="button">Explore my work</a></div>
       </div>
       <Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing beside stone columns at Yale." width={1421} height={947} preload />
     </div>
@@ -92,7 +91,7 @@ export default function Home(){
       <div className="exchanges">
         <article>
           <h3>Argentina &amp; Chile</h3>
-          <p>I was one of 48 students selected nationally for the U.S. State Department’s Youth Ambassadors program for Argentina and Chile. I led community projects during the 2020-2021 exchange and later returned as an alumni ambassador.</p>
+          <p>I was one of 48 students selected nationally for the U.S. State Department’s Youth Ambassadors program for Argentina and Chile. I led community projects during the exchange and later returned as an alumni ambassador.</p>
         </article>
         <article>
           <h3>Germany</h3>
