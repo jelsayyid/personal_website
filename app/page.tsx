@@ -6,7 +6,7 @@ function SectionTitle({children}:{children:React.ReactNode}){
   return <h2 className="sectionTitle">{children}</h2>;
 }
 function Press({start,end}:{start:number,end:number}){
-  return WRITING.slice(start,end).map(item=><a key={item.href} className="press" href={item.href}><span>{item.originalTitle}</span><small>{item.meta.startsWith("By")?"Reporting by Joseph Elsayyid":"Featured in Yale Daily News"}</small></a>);
+  return WRITING.slice(start,end).map(item=><a key={item.href} className="press" href={item.href}><span>{item.title}</span><small>{item.meta.startsWith("By")?"Reporting by Joseph Elsayyid":"Featured in Yale Daily News"}</small></a>);
 }
 export default function Home(){
   return <>
@@ -115,7 +115,7 @@ export default function Home(){
     </section>
     <section className="wrap section" id="writing"><SectionTitle>Writing &amp; coverage</SectionTitle>
       <Press start={1} end={2}/><Press start={0} end={1}/><Press start={2} end={4}/>
-      <details><summary>More coverage</summary><Press start={4} end={8}/></details>
+      <details><summary>More coverage</summary><Press start={4} end={WRITING.length}/></details>
     </section>
   </>;
 }
