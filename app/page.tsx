@@ -38,7 +38,7 @@ export default function Home(){
           <figcaption>Photo via Yale Ventures</figcaption>
         </figure>
         <div>
-        <p>In 2026, I launched Dexterous Labs with a Yale robotics professor. We’re developing commercial sensors that could let a robot adjust its grip as an object shifts, slips or meets resistance.</p>
+        <p>In 2026, I launched Dexterous Labs with a Yale robotics professor and a mechanical engineering student. We’re developing commercial sensors that could let a robot adjust its grip as an object shifts, slips or meets resistance.</p>
         <p>A robot can recognize a strawberry without knowing how firmly to hold it. I believe the next generation of robots will need a sense of touch as fundamental to their intelligence as vision is today.</p></div>
       </article>
       <Link href="/projects/ai-hardware" className="indexRow"><h3>AI hardware</h3><p>Benchmarking a 28 nm accelerator in Hong Kong and testing transformer models on Raspberry Pi and FPGA hardware at Yale.</p></Link>
@@ -92,7 +92,7 @@ export default function Home(){
       <div className="exchanges">
         <article>
           <h3>Argentina &amp; Chile</h3>
-          <p>I was one of 48 students selected nationally for the U.S. State Department’s Youth Ambassadors program for Argentina and Chile. I led community projects during the exchange and later returned as an alumni ambassador.</p>
+          <p>I was one of 48 students selected nationally for the U.S. State Department’s Youth Ambassadors program for Argentina and Chile. I later returned as an alumni ambassador and was one of 75 alumni selected to present our work at the State Department’s Youth Ambassadors Summit in Washington, D.C.</p>
         </article>
         <article>
           <h3>Germany</h3>
@@ -106,7 +106,7 @@ export default function Home(){
       <div className="split">
         <h3>Jordan &amp; regional policy</h3>
         <div>
-          <p>In summer 2023, I worked with an Arabic-speaking team at FutureTEC in Amman. As a cyber defense intern, I investigated alerts by comparing network and application logs and recommended responses to incidents affecting clients across the Middle East.</p>
+          <p>In summer 2023, I joined FutureTEC in Amman as a cyber defense intern. I worked with an Arabic-speaking team that investigated alerts by comparing network and application logs and recommended responses to incidents affecting clients across the Middle East.</p>
           <p>I was also a Peace &amp; Dialogue Leadership Initiative (PDLI) fellow with Yale and West Point. Our group of about 30 fellows studied U.S. policy in the Middle East, regional security and peacebuilding in 2024 and 2025.</p>
         </div>
       </div>
