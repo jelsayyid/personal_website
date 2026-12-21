@@ -17,6 +17,7 @@ export default function Home(){
         <p className="lead">I’m an engineer interested in how machines make sense of the physical world.</p>
         <p>These days, I’m a founding engineer at Dexterous Labs, where we’re working on giving robots a sense of touch.</p>
         <p>I studied electrical engineering and computer science at Yale, and I’ve stuck around for another year to pursue a master’s in Technology Management at the Yale School of Management.</p>
+        <p>I hold advanced certificates in Mandarin Chinese, Arabic, and Spanish and speak conversational French.</p>
         <p>I’m glad you’re here. Below are a few things I’ve been working on.</p>
       </div>
       <Image src="/joseph-elsayyid-hero.png" alt="Joseph Elsayyid standing beside stone columns at Yale." width={1421} height={947} preload />
