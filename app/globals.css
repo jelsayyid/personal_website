@@ -124,13 +124,18 @@ th:first-child{text-align:left}
   .demo{padding:32px 4%;grid-template-columns:38% 1fr}
 }
 @media(max-width:800px){
- body{font-size:17px}nav{flex-wrap:wrap;height:auto;padding:18px 0;gap:16px}
+ body{font-size:17px}nav{flex-wrap:wrap;height:auto;padding:10px 0 0;gap:0 12px}
+ nav a{min-height:44px;display:flex;align-items:center}
  .navlinks{order:3;width:100%;justify-content:space-between;gap:6px;font-size:15px}
  .brand{font-size:19px;gap:8px}
  .hero,.feature,.teaching,.split,.demo,.project .rig{grid-template-columns:1fr;gap:25px}
  #dexterous>div:first-child,#dexterous>div:last-child,#dexterous figure{grid-column:auto;grid-row:auto}
- .hero{padding:38px 0 48px}.hero h1{font-size:clamp(36px,10.8vw,66px);margin:10px 0 16px}
- .hero img{height:auto;aspect-ratio:1.62;object-position:50% 26%}
+ .hero{padding:26px 0 40px;row-gap:14px;grid-template-columns:minmax(0,1fr)}
+ .hero>div{display:contents}
+ .hero h1{font-size:clamp(36px,10.8vw,66px);margin:0}
+ .hero p+p{margin:0}
+ /* Keep the portrait between the opening line and the longer bio. */
+ .hero img{grid-area:3 / 1;height:auto;aspect-ratio:1.5;object-position:50% 26%;margin:4px 0}
  .hero p{max-width:none}.actions{margin-top:22px;gap:20px}.button,.quiet,.cv{font-size:15px}
  .section{padding-bottom:52px}.sectionTitle{padding:20px 0 24px;font-size:22px}
  .featureImage img{aspect-ratio:1.45}.feature{margin-bottom:36px}
@@ -147,7 +152,7 @@ th:first-child{text-align:left}
  .next{font-size:23px;margin-top:40px;flex-wrap:wrap}
 }
 @media(max-width:420px){
- .navlinks{font-size:14px}.actions{gap:14px}.button{padding:13px}.quiet,.button{font-size:14px}
+ .navlinks{font-size:clamp(12px,3.7vw,14px)}.actions{gap:14px}.button{padding:13px}.quiet,.button{font-size:14px}
  .foot{gap:12px}figcaption{font-size:12px}.results{margin-inline:-8px}table{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
